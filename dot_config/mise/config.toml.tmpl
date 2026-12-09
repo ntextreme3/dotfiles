@@ -2,9 +2,15 @@
 node = "lts"
 go = "latest"
 fzf = "latest"
+{{- if eq .osid "linux-rhel" }}
+# musl builds: the gnu ones need a newer glibc than RHEL ships
+"github:dandavison/delta" = { version = "latest", libc = "musl" }
+"github:sharkdp/bat" = { version = "latest", libc = "musl" }
+{{- else }}
 delta = "latest"
-starship = "latest"
 bat = "latest"
+{{- end }}
+starship = "latest"
 fd = "latest"
 ripgrep = "latest"
 jq = "latest"
