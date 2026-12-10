@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd ~/chat/quick
+MAX_THINKING_TOKENS=0 DISABLE_PROMPT_CACHING=1 exec claude \
+  --model haiku \
+  --effort low \
+  --bare \
+  --tools="" \
+  --system-prompt-file ~/chat/quick/AGENTS.md

@@ -53,6 +53,15 @@ resize_pane_down = "prefix+ctrl+down"
 resize_pane_up = "prefix+ctrl+up"
 resize_pane_right = "prefix+ctrl+right"
 
+# Quick chat popup (tmux: bind-key '\' popup ...)
+[[keys.command]]
+key = "prefix+backslash"
+type = "popup"
+command = "quick-chat"
+description = "quick chat"
+width = "80%"
+height = "80%"
+
 # Fuzzy-pick files and type them into the current pane (tmux: bind-key F ...)
 [[keys.command]]
 key = "prefix+shift+f"
