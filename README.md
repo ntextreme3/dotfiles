@@ -316,7 +316,7 @@ Externals that track GitHub releases use `.chezmoitemplates/github-release-asset
 
 ### chezmoi layers
 
-Shell config is split into numbered chezmoi layers: each chezmoi source dir puts its own numbered directory in `~/.profile.d/` and `~/.bashrc.d/` (see the `chezwork` alias in `30-alias.sh`). This repo's chezmoi layer is `10-base`. chezmoi layers load in number order, so a higher one wins.
+Shell config is split into numbered chezmoi layers: each chezmoi source dir puts one or more numbered directories in `~/.profile.d/` and `~/.bashrc.d/` (see the `chezwork` alias in `30-alias.sh`). This repo's chezmoi layer is `10-base`. chezmoi layers load in number order, so a higher one wins.
 
 * `~/.profile.d/<chezmoi-layer>/*.sh` sets PATH. Add a directory with `path_prepend DIR`, which puts it first and removes any other copy. That's how a higher chezmoi layer replaces a script from `~/.local/bin`. These files must be POSIX sh, because dash may run `~/.profile`.
 * `~/.bashrc.d/<chezmoi-layer>/*.sh` holds interactive setup: aliases, prompt, completion, mise.
