@@ -1,6 +1,21 @@
 # ~/.bashrc: executed by bash(1) for non-login shells.
 # see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
 # for examples
+# This runs before the interactive check because ~/.bash_profile and sshd also
+# source this file in non-interactive shells. It loads the chezmoi layers in
+# ~/.profile.d only if PATH is missing one of their directories.
+# Otherwise, reloading would move them back in front of anything the parent
+# shell put first on purpose, like an activated venv.
+_profile_d_ok=${PROFILE_D_PATH:+1}
+IFS=: read -ra _profile_d_dirs <<<"${PROFILE_D_PATH-}"
+for _d in "${_profile_d_dirs[@]}"; do
+  [[ ":$PATH:" == *":$_d:"* ]] || _profile_d_ok=
+done
+if [ -z "$_profile_d_ok" ] && [ -r "$HOME/.profile.d/load.sh" ]; then
+  . "$HOME/.profile.d/load.sh"
+fi
+unset _profile_d_ok _profile_d_dirs _d
+
 # If not running interactively, don't do anything
 case $- in
     *i*) ;;

@@ -282,7 +282,7 @@ Run `shell:startup` and add shortcuts.
 
 ## Tests
 
-Shell function and script tests live in `tests/` (ignored by chezmoi) and use [bats](https://github.com/bats-core/bats-core). The pre-commit hook runs them when `dot_bashrc.d/`, `dot_local/bin/`, or `tests/` changes. To run manually:
+Shell function and script tests live in `tests/` (ignored by chezmoi) and use [bats](https://github.com/bats-core/bats-core). The pre-commit hook runs them when `dot_profile`, `dot_profile.d/`, `dot_bashrc`, `dot_bashrc.d/`, `dot_local/bin/`, or `tests/` changes. To run manually:
 
 ```sh
 prek run bats --all-files
@@ -313,6 +313,20 @@ Externals that track GitHub releases use `.chezmoitemplates/github-release-asset
 ### Runtimes (mise)
 
 [mise](https://mise.jdx.dev) manages node (LTS), go, and most CLI tools (see `[tools]`); pin a project's go version with `mise use go@1.23` (writes `mise.toml`) and add other runtimes under `[tools]` in `~/.config/mise/config.toml`. It honors the same 7-day release delay via `minimum_release_age`. `chezmoi apply` runs `mise install` and `mise upgrade` when that config changes and on the first apply of each week.
+
+### chezmoi layers
+
+Shell config is split into numbered chezmoi layers: each chezmoi source dir puts its own numbered directory in `~/.profile.d/` and `~/.bashrc.d/` (see the `chezwork` alias in `30-alias.sh`). This repo's chezmoi layer is `10-base`. chezmoi layers load in number order, so a higher one wins.
+
+* `~/.profile.d/<chezmoi-layer>/*.sh` sets PATH. Add a directory with `path_prepend DIR`, which puts it first and removes any other copy. That's how a higher chezmoi layer replaces a script from `~/.local/bin`. These files must be POSIX sh, because dash may run `~/.profile`.
+* `~/.bashrc.d/<chezmoi-layer>/*.sh` holds interactive setup: aliases, prompt, completion, mise.
+
+`~/.profile` loads the `~/.profile.d` chezmoi layers in every login shell. `~/.bashrc` loads them too if PATH is missing any of their directories, for example in a shell that never read `~/.profile`.
+
+Caveats:
+
+* In interactive shells, mise's tool directories come before the chezmoi layers' directories.
+* cron jobs and systemd units don't load any of this.
 
 ### File picker
 

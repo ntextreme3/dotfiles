@@ -5,8 +5,9 @@
 #
 # This hack allows splitting chezmoi across home and work repos. It works best
 # when you can spread the settings for each dotfile across different files (e.g.
-# ~/.bashrc.d/*), and "include" them; OR, use templated files (see my .gitconfig
-# example, which does both).
+# the chezmoi layers in ~/.bashrc.d and ~/.profile.d), and "include" them; OR,
+# use templated files (see my .gitconfig example, which does both). "chezmoi
+# layers" in the README explains them.
 #
 # WARNING: You can't track the same file in both, but, if truly needed, you can
 # use a `modify_` script to edit part of a file:
