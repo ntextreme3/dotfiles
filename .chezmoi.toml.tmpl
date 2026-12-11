@@ -19,3 +19,9 @@
     gpgformat = {{ $gpgformat | quote }}
     githubconnectformat = {{ $githubconnectformat | quote }}
     osid = {{ $osID | quote }}
+
+# Rendering .chezmoiexternal.toml.tmpl lists releases for every external on
+# each run, which exhausts GitHub's unauthenticated rate limit. Externals wait
+# 7 days for a release anyway, so a few hours of staleness doesn't matter.
+[github]
+    refreshPeriod = "12h"
