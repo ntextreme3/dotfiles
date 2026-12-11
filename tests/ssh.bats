@@ -1,11 +1,11 @@
-# Tests for dot_bashrc.d/base/ssh.sh
+# Tests for dot_bashrc.d/10-base/ssh.sh
 #
 # These start real ssh-agent processes; teardown stops them.
 #
 # Run: prek run bats --all-files
 
 setup() {
-  SCRIPT="$BATS_TEST_DIRNAME/../dot_bashrc.d/base/ssh.sh"
+  SCRIPT="$BATS_TEST_DIRNAME/../dot_bashrc.d/10-base/ssh.sh"
   FAKE_HOME="$BATS_TEST_TMPDIR/home"
   RUNTIME="$BATS_TEST_TMPDIR/run"
   LINK="$RUNTIME/ssh-agent.sock"

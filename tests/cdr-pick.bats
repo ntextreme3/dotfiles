@@ -54,14 +54,14 @@ setup() {
 
 @test "cdr changes to the directory cdr-pick prints" {
   stub cdr-pick "echo '$HOME/src/proj'"
-  source "$BATS_TEST_DIRNAME/../dot_bashrc.d/base/cdr.sh"
+  source "$BATS_TEST_DIRNAME/../dot_bashrc.d/10-base/cdr.sh"
   cdr
   [ "$PWD" = "$HOME/src/proj" ]
 }
 
 @test "cdr stays put when cdr-pick prints nothing" {
   stub cdr-pick 'exit 1'
-  source "$BATS_TEST_DIRNAME/../dot_bashrc.d/base/cdr.sh"
+  source "$BATS_TEST_DIRNAME/../dot_bashrc.d/10-base/cdr.sh"
   cdr || true
   [ "$PWD" = "$BATS_TEST_TMPDIR" ]
 }
